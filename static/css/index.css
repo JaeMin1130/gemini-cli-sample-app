@@ -1,0 +1,22 @@
+/* Styles for index.html */
+.welcome-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.card-center {
+    text-align: center;
+}
+
+.card-description {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.features-list {
+    list-style: none;
+    color: #666;
+    line-height: 2;
+    padding-left: 0; /* To counteract default ul padding */
+}

@@ -1,0 +1,31 @@
+/* Table styles for stock details */
+.stock-details-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.stock-details-table th,
+.stock-details-table td {
+  border: 1px solid #ddd;
+  padding: 0.8rem;
+  text-align: left;
+}
+
+.stock-details-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  width: 25%; /* Allocate width for label */
+}
+
+.stock-details-table td {
+  width: 25%; /* Allocate width for value */
+}
+
+.stock-details-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.stock-details-table tbody tr:hover {
+  background-color: #f1f1f1;
+}

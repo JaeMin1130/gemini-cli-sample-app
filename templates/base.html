@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Trading Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <!-- <div class="logo">📈 Trading Dashboard</div> -->
+            <div class="logo">📈 Dashboard</div>
+            <nav>
+                <a href="/" {% if request.endpoint == 'index' %}class="active"{% endif %}>Home</a>
+                <a href="/search" {% if request.endpoint == 'search_page' %}class="active"{% endif %}>Search</a>
+                <a href="/backtest" {% if request.endpoint == 'backtest_page' %}class="active"{% endif %}>Backtest</a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="main-content-wrapper">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+<footer>
+    <p>&copy; 2025 Integrated Trading Dashboard | KIS API Integration</p>
+</footer>
+</html>

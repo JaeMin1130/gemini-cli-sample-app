@@ -1,0 +1,36 @@
+{% extends "base.html" %} {% block title %}Search Stocks - Trading Dashboard{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/search.css') }}" />
+{% endblock %} {% block content %}
+<div class="card">
+  <h1>Search Stocks</h1>
+
+  <div class="form-group">
+    <label for="stock-search">Search by Name or Code:</label>
+    <div class="search-box">
+      <input type="text" id="stock-search" placeholder="e.g., Samsung, 005930, SK Hynix..." autocomplete="off" />
+      <div class="autocomplete-results" id="results"></div>
+    </div>
+    <div id="search-loading-spinner" class="spinner hidden mt-1"></div>
+  </div>
+
+  <div id="error-message" class="alert alert-error hidden"></div>
+  <div id="success-message" class="alert alert-success hidden"></div>
+
+  <div class="stock-details" id="stock-details">
+    <div class="flex-between mb-1">
+      <h2 id="stock-name" class="mb-0">Stock Details</h2>
+      <!-- <button type="button" class="btn-close" id="details-close-btn" aria-label="Close"></button> -->
+    </div>
+    <div id="details-loading-spinner" class="spinner hidden mt-1"></div>
+    <div class="detail-grid">
+      <!-- Detailed info will be dynamically inserted here by JavaScript -->
+    </div>
+
+    <div class="mt-1-5">
+      <a href="/backtest" id="backtest-btn" class="btn">Backtest This Stock →</a>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/search.js') }}"></script>
+{% endblock %}

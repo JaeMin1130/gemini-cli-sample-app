@@ -1,0 +1,115 @@
+{% extends "base.html" %} {% block title %}Portfolio Backtest - Trading Dashboard{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/backtest.css') }}" />
+{% endblock %} {% block content %}
+<div class="card">
+  <h1>Portfolio Backtesting</h1>
+  <p class="text-muted">Build a portfolio of multiple stocks, set weights, and test your strategy with rebalancing and periodic investments.</p>
+
+  <form id="backtest-form">
+    <div class="backtest-grid">
+      <!-- Column 1: Portfolio Construction -->
+      <div class="form-section">
+        <h2>1. Construct Portfolio</h2>
+        <div class="form-group">
+          <label for="stock-search">Add Stock to Portfolio</label>
+          <div class="search-box">
+            <input type="text" id="stock-search" placeholder="Search by name or code..." autocomplete="on" />
+            <div class="autocomplete-results hidden" id="search-results"></div>
+          </div>
+        </div>
+        <div id="portfolio-list" class="portfolio-list">
+          <!-- Selected stocks will be dynamically added here -->
+          <div id="no-stocks-message" class="no-stocks-message">No stocks added yet.</div>
+        </div>
+        <div class="total-weight-container">
+          <strong>
+            Total Weight:
+            <span id="total-weight">0</span>
+            %
+          </strong>
+          <div id="weight-error" class="weight-error hidden">Total weight cannot exceed 100%.</div>
+        </div>
+      </div>
+
+      <!-- Column 2: Parameters -->
+      <div class="form-section">
+        <h2>2. Set Parameters</h2>
+        <div class="param-grid">
+          <div class="form-group">
+            <label for="start-date">Start Date</label>
+            <input type="date" id="start-date" name="start_date" value="{{ current_date }}" required />
+          </div>
+          <div class="form-group">
+            <label for="end-date">End Date</label>
+            <input type="date" id="end-date" name="end_date" value="{{ current_date }}" required />
+          </div>
+        </div>
+        <div class="param-grid">
+          <div class="form-group">
+            <label for="strategy">Strategy</label>
+            <select id="strategy" name="strategy" required>
+              <option value="none">None (Pure Rebalancing)</option>
+              <option value="RsiStrategy">RSI Strategy</option>
+              <option value="MovingAverageCrossStrategy">Moving Average Cross</option>
+              <option value="MeanReversionBollingerBandsStrategy">Mean Reversion (Bollinger Bands)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rebalancing-freq">Rebalancing Period</label>
+            <select id="rebalancing-freq" name="rebalancing_freq">
+              <option value="none">None (없음)</option>
+              <option value="monthly">Monthly (매월)</option>
+              <option value="quarterly">Quarterly (매분기)</option>
+              <option value="annually">Annually (매년)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="initial-investment">Initial Investment (KRW)</label>
+          <input type="number" id="initial-investment" name="initial_investment" value="100000" min="100000" required />
+        </div>
+        <div class="form-group">
+          <label for="periodic-investment-freq">Periodic Investment</label>
+          <div class="param-grid">
+            <select id="periodic-investment-freq" name="periodic_investment_freq">
+              <option value="none">None (없음)</option>
+              <option value="monthly">Monthly (매월)</option>
+              <option value="quarterly">Quarterly (매분기)</option>
+              <option value="annually">Annually (매년)</option>
+            </select>
+            <input type="number" id="periodic-investment-amount" name="periodic_investment_amount" placeholder="Amount (KRW)" value="0" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <button type="submit" id="run-backtest-btn" class="btn w-100 p-1">Run Portfolio Backtest</button>
+    </div>
+  </form>
+
+  <!-- Results Section -->
+  <div id="error-message" class="alert alert-error hidden mt-1"></div>
+  <div id="success-message" class="alert alert-success hidden mt-1"></div>
+
+  <div id="running" class="running hidden">
+    <div class="spinner"></div>
+    <span>Running portfolio backtest... This may take some time.</span>
+  </div>
+
+  <div id="results" class="results-section hidden">
+    <div class="results-grid">
+      <div>
+        <h2>Portfolio Performance</h2>
+        <div class="chart-container" id="chart-container"></div>
+      </div>
+      <div>
+        <h2>Results Report</h2>
+        <div id="report-container"></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/backtest.js') }}"></script>
+{% endblock %}

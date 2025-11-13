@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Home - Trading Dashboard{% endblock %} {% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}" />
+{% endblock %} {% block content %}
+<div class="card">
+  <h1>Welcome to Trading Dashboard 📊</h1>
+  <p class="welcome-text">This integrated platform combines stock market research with quantitative backtesting. Search for stocks and analyze them with multiple trading strategies.</p>
+</div>
+
+<div class="grid">
+  <div class="card card-center">
+    <h2>🔍 Search Stocks</h2>
+    <p class="card-description">Find stocks by name or code. Get real-time market data from KIS API.</p>
+    <a href="/search" class="btn">Go to Search</a>
+  </div>
+
+  <div class="card card-center">
+    <h2>📉 Backtest Strategy</h2>
+    <p class="card-description">Test your trading strategies on historical data with multiple indicators.</p>
+    <a href="/backtest" class="btn btn-secondary">Go to Backtest</a>
+  </div>
+</div>
+
+<div class="card">
+  {% if loading_features %}
+  <div class="skeleton-card">
+    <div class="skeleton-text medium mb-3"></div>
+    <div class="skeleton-text mb-2"></div>
+    <div class="skeleton-text mb-2"></div>
+    <div class="skeleton-text short mb-2"></div>
+    <div class="skeleton-text mb-2"></div>
+    <div class="skeleton-text medium mb-2"></div>
+  </div>
+  {% else %}
+  <h2>Features</h2>
+  <ul class="features-list">
+    <li>✅ Real-time stock price data via KIS API</li>
+    <li>✅ KOSPI & KOSDAQ stock search</li>
+    <li>✅ Multiple backtesting strategies (RSI, Moving Average, Mean Reversion)</li>
+    <li>✅ Historical performance visualization</li>
+    <li>✅ Buy & Hold benchmark comparison</li>
+    <li>✅ Detailed trading reports</li>
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}
