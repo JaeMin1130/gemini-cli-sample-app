@@ -77,12 +77,46 @@
     *   `config/kis_devlp.yaml` 파일을 만듭니다.
     *   이 파일에 KIS API 및 DART API 키를 추가합니다. 이러한 키를 얻는 방법에 대한 지침은 KIS 및 DART 설명서를 참조하십시오.
     *   예시 `kis_devlp.yaml`은 다음과 같을 수 있습니다:
-        ```yaml
-        my_app: "YOUR_KIS_APP_KEY"
-        my_sec: "YOUR_KIS_APP_SECRET"
-        my_acct_stock: "YOUR_STOCK_ACCOUNT_NUMBER"
+       ```yaml
+        #홈페이지에서 API서비스 신청시 받은 Appkey, Appsecret 값 설정
+        #실전투자
+        my_app: "앱키"
+        my_sec: "앱키 시크릿"
+
+        #모의투자
+        paper_app: "모의투자 앱키"
+        paper_sec: "모의투자 앱키 시크릿"
+
+        # HTS ID
+        my_htsid: "사용자 HTS ID"
+
+        #계좌번호 앞 8자리
+        my_acct_stock: "증권계좌 8자리"
+        my_acct_future: "선물옵션계좌 8자리"
+        my_paper_stock: "모의투자 증권계좌 8자리"
+        my_paper_future: "모의투자 선물옵션계좌 8자리"
+
+        #계좌번호 뒤 2자리
+        my_prod: "01" # 종합계좌
+        # my_prod: "03" # 국내선물옵션계좌
+        # my_prod: "08" # 해외선물옵션 계좌
+        # my_prod: "22" # 개인연금
+        # my_prod: "29" # 퇴직연금
+
+        #domain infos
+        prod: "https://openapi.koreainvestment.com:9443" # 서비스
+        ops: "ws://ops.koreainvestment.com:21000" # 웹소켓
+        vps: "https://openapivts.koreainvestment.com:29443" # 모의투자 서비스
+        vops: "ws://ops.koreainvestment.com:31000" # 모의투자 웹소켓
+
+        my_token: ""
+
+        # User-Agent; Chrome > F12 개발자 모드 > Console > navigator.userAgent > 자신의 userAgent 확인가능
+        my_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+
+        # DART API Key
+        # https://opendart.fss.or.kr/ 에서 발급받은 API 키를 입력하세요.
         dart_api_key: "YOUR_DART_API_KEY"
-        # ... 기타 구성
         ```
 
 4.  **애플리케이션 실행:**
